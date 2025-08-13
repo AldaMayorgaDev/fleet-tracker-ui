@@ -1,8 +1,10 @@
-
+/* import { useUIStore } from './store/uiStore' */
 function App() {
+  /* const view = useUIStore(s => s.view) */
 
   return (
     <>
+    {/* <pre className="mt-4 text-xs opacity-70">Vista actual: {view}</pre> */}
       <h1 className="text-center text-indigo-800">React</h1>
           <div className="min-h-screen bg-gray-50 text-gray-900 dark:bg-neutral-900 dark:text-neutral-100">
       <div className="max-w-6xl mx-auto p-6">
