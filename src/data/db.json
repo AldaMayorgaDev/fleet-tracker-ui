@@ -457,6 +457,14 @@
       "model": "Tiguan",
       "year": "2016",
       "status": "Disponible"
+    },
+    {
+      "id": "cdd4",
+      "licensePlate": "cal90-09",
+      "make": "Nissan",
+      "model": "Juke",
+      "year": "2012",
+      "status": "Disponible"
     }
   ]
 }

@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom'
+
 export default function VehiclesCards({ vehicles }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {vehicles.map(v => (
-        <div key={v.id} className="border rounded-lg p-4 shadow-sm">
-          <div className="font-bold text-lg">{v.licensePlate}</div>
-          <div>{v.make} {v.model}</div>
-          <div className="text-sm text-gray-500">{v.year}</div>
-          <div className="mt-2 text-sm">Estado: {v.status}</div>
-          <Link to={`/vehicles/${v.id}`} className="mt-2 inline-block text-indigo-600 hover:underline">Editar</Link>
+        <div key={v.id} className="bg-white border rounded-xl shadow-sm p-4">
+          <div className="flex items-baseline justify-between">
+            <div className="font-bold text-lg">{v.licensePlate}</div>
+            <span className="text-xs px-2 py-0.5 rounded-full border">{v.status}</span>
+          </div>
+          <div className="mt-1">{v.make} {v.model} · {v.year}</div>
+          <Link to={`/vehicles/${v.id}`} className="mt-3 inline-block text-indigo-600 hover:underline">Editar</Link>
         </div>
       ))}
     </div>
