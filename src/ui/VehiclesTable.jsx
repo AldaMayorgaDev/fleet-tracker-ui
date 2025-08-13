@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 export default function VehiclesTable({ vehicles }) {
   return (
     <table className="w-full border-collapse border border-gray-300">
@@ -18,6 +19,9 @@ export default function VehiclesTable({ vehicles }) {
             <td className="border p-2">{v.model}</td>
             <td className="border p-2">{v.year}</td>
             <td className="border p-2">{v.status}</td>
+            <td className="border p-2">
+  <Link to={`/vehicles/${v.id}`} className="text-indigo-600 hover:underline">Editar</Link>
+</td>
           </tr>
         ))}
       </tbody>
