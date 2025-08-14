@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { listVehicles } from '../api/vehicles'
 import { useUIStore } from '../store/uiStore'
@@ -10,6 +11,7 @@ export function useVehicles() {
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [reloadKey, setReloadKey] = useState(0) 
 
   useEffect(() => {
     let alive = true
@@ -24,12 +26,14 @@ export function useVehicles() {
       .catch(() => alive && setError('No se pudo cargar la información'))
       .finally(() => alive && setLoading(false))
     return () => { alive = false }
-  }, [page, limit, q, status])
+  }, [page, limit, q, status, reloadKey])
 
   useEffect(() => {
     const totalPages = Math.max(1, Math.ceil(total / limit))
     if (page > totalPages) setPage(totalPages)
   }, [total, limit, page, setPage])
 
-  return { data, total, loading, error }
+  const reload = () => setReloadKey(k => k + 1)
+
+  return { data, total, loading, error, reload }
 }

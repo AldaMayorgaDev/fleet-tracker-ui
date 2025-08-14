@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
-export default function VehicleForm({ initialData = {}, onSubmit }) {
+export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
+  const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({
     licensePlate: '',
     make: '',
@@ -14,55 +15,152 @@ export default function VehicleForm({ initialData = {}, onSubmit }) {
     ...initialData
   })
 
-  useEffect(() => { setForm(f => ({ ...f, ...initialData })) }, [initialData])
+  useEffect(() => {
+    // sincroniza cuando llega el vehículo desde la API
+    setForm(prev => ({
+      ...prev,
+      ...initialData,
+      // asegura que location exista
+      location: {
+        lat: initialData?.location?.lat ?? prev.location.lat ?? '',
+        lng: initialData?.location?.lng ?? prev.location.lng ?? ''
+      }
+    }))
+  }, [initialData])
 
-  const handleChange = e => {
+  const handleChange = (e) => {
     const { name, value, type, checked } = e.target
     if (name.startsWith('location.')) {
       const key = name.split('.')[1]
-      setForm(prev => ({ ...prev, location: { ...prev.location, [key]: value } }))
+      setForm(prev => ({
+        ...prev,
+        location: { ...prev.location, [key]: value }
+      }))
     } else {
-      setForm(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
+      setForm(prev => ({
+        ...prev,
+        [name]: type === 'checkbox' ? checked : value
+      }))
     }
   }
 
-  const handleSubmit = e => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    const payload = {
-      ...form,
-      year: Number(form.year),
-      odometer: Number(form.odometer),
-      location: {
-        lat: Number(form.location.lat),
-        lng: Number(form.location.lng)
-      }
+    try {
+      setSaving(true)
+      await onSubmit?.(form)
+    } finally {
+      setSaving(false)
     }
-    onSubmit(payload)
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 max-w-2xl bg-white p-6 rounded-xl shadow-sm">
-      <div className="grid gap-4 md:grid-cols-2">
-        <input name="licensePlate" value={form.licensePlate} onChange={handleChange} placeholder="Placa" className="border rounded-lg p-2 w-full" required />
-        <input name="make" value={form.make} onChange={handleChange}placeholder="Placa" className="border p-2 w-full" />
-        <input name="make" value={form.make} onChange={handleChange} placeholder="Marca" className="border p-2 w-full" />
-        <input name="model" value={form.model} onChange={handleChange} placeholder="Modelo" className="border p-2 w-full" />
-        <input type="number" name="year" value={form.year} onChange={handleChange} placeholder="Año" className="border p-2 w-full" />
-        <select name="status" value={form.status} onChange={handleChange} className="border p-2 w-full">
-          <option>En servicio</option>
-          <option>Taller</option>
-          <option>Disponible</option>
+    <form onSubmit={handleSubmit} className="space-y-4 max-w-3xl">
+      <div className="grid gap-4 md:grid-cols-2 bg-white p-0">
+        <input
+          name="licensePlate"
+          value={form.licensePlate ?? ''}
+          onChange={handleChange}
+          placeholder="Placa"
+          className="border p-2 w-full rounded"
+          required
+        />
+        <input
+          name="make"
+          value={form.make ?? ''}
+          onChange={handleChange}
+          placeholder="Marca"
+          className="border p-2 w-full rounded"
+          required
+        />
+        <input
+          name="model"
+          value={form.model ?? ''}
+          onChange={handleChange}
+          placeholder="Modelo"
+          className="border p-2 w-full rounded"
+          required
+        />
+        <input
+          type="number"
+          name="year"
+          value={form.year ?? ''}
+          onChange={handleChange}
+          placeholder="Año"
+          className="border p-2 w-full rounded"
+          min="1900"
+          max="2100"
+          required
+        />
+        <select
+          name="status"
+          value={form.status ?? 'Disponible'}
+          onChange={handleChange}
+          className="border p-2 w-full rounded"
+        >
+          <option value="En servicio">En servicio</option>
+          <option value="Taller">Taller</option>
+          <option value="Disponible">Disponible</option>
         </select>
-        <input type="date" name="lastService" value={form.lastService} onChange={handleChange} className="border p-2 w-full" />
-        <input type="number" name="odometer" value={form.odometer} onChange={handleChange} placeholder="Kilometraje" className="border p-2 w-full" />
-        <label className="flex items-center gap-2">
-          <input type="checkbox" name="gpsActive" checked={form.gpsActive} onChange={handleChange} />
+        <input
+          type="date"
+          name="lastService"
+          value={form.lastService ?? ''}
+          onChange={handleChange}
+          className="border p-2 w-full rounded"
+        />
+        <input
+          type="number"
+          name="odometer"
+          value={form.odometer ?? ''}
+          onChange={handleChange}
+          placeholder="Kilometraje"
+          className="border p-2 w-full rounded"
+          min="0"
+        />
+        <label className="flex items-center gap-2 border p-2 rounded">
+          <input
+            type="checkbox"
+            name="gpsActive"
+            checked={!!form.gpsActive}
+            onChange={handleChange}
+          />
           GPS Activo
         </label>
-        <input name="location.lat" value={form.location.lat} onChange={handleChange} placeholder="Latitud" className="border p-2 w-full" />
-        <input name="location.lng" value={form.location.lng} onChange={handleChange} placeholder="Longitud" className="border p-2 w-full" />
+
+        <input
+          name="location.lat"
+          value={form.location?.lat ?? ''}
+          onChange={handleChange}
+          placeholder="Latitud"
+          className="border p-2 w-full rounded"
+        />
+        <input
+          name="location.lng"
+          value={form.location?.lng ?? ''}
+          onChange={handleChange}
+          placeholder="Longitud"
+          className="border p-2 w-full rounded"
+        />
       </div>
-      <button type="submit" className="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">Guardar</button>
+
+      <div className="flex justify-end gap-2 pt-4 border-t">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="px-4 py-2 rounded border hover:bg-gray-100"
+          disabled={saving}
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          className="px-4 py-2 rounded bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60"
+          disabled={saving}
+        >
+          {saving ? 'Guardando…' : 'Guardar'}
+        </button>
+      </div>
     </form>
   )
 }

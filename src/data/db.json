@@ -1,7 +1,6 @@
 {
   "vehicles": [
     {
-      "id": "1",
       "licensePlate": "MXA1001",
       "make": "Toyota",
       "model": "Corolla",
@@ -13,7 +12,8 @@
       },
       "lastService": "2025-01-01",
       "odometer": 58000,
-      "gpsActive": true
+      "gpsActive": false,
+      "id": "1"
     },
     {
       "id": "2",
@@ -151,7 +151,6 @@
       "gpsActive": false
     },
     {
-      "id": "11",
       "licensePlate": "MXA1011",
       "make": "Toyota",
       "model": "Yaris",
@@ -163,7 +162,8 @@
       },
       "lastService": "2024-10-05",
       "odometer": 102000,
-      "gpsActive": false
+      "gpsActive": false,
+      "id": "11"
     },
     {
       "id": "12",
