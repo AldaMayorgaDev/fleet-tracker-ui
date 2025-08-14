@@ -1,4 +1,4 @@
-// src/pages/VehicleNew.jsx
+
 import Swal from 'sweetalert2'
 import VehicleForm from '../ui/VehicleForm'
 import { createVehicle } from '../api/vehicles'

@@ -1,5 +1,4 @@
 // Layout basico 
-// src/ui/Layout.jsx
 import { Outlet, NavLink } from 'react-router-dom'
 import { PlusIcon } from '@heroicons/react/24/outline'
 
