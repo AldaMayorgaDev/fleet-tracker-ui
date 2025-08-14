@@ -1,4 +1,3 @@
-
 import { useUIStore } from '../store/uiStore'
 import { MagnifyingGlassIcon, Squares2X2Icon, TableCellsIcon } from '@heroicons/react/24/outline'
 
@@ -7,45 +6,47 @@ export default function VehiclesToolbar() {
   const statuses = ['', 'En servicio', 'Taller', 'Disponible']
 
   return (
-    <div className="flex flex-wrap gap-4 items-center mb-4">
-      <label className="flex items-center gap-2 border rounded px-2 bg-white">
-        <MagnifyingGlassIcon className="w-5 h-5 text-gray-500" />
-        <input
-          type="search"
-          value={q}
-          onChange={e => setQuery(e.target.value)}
-          placeholder="Buscar por placa, marca, modelo, año, estado…"
-          aria-label="Buscar vehículos"
-          className="outline-none py-1 bg-transparent min-w-56"
-        />
-      </label>
+    <div className="card mb-4">
+      <div className="card-body flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-wrap">
+        <label className="flex items-center gap-2 w-full sm:w-auto">
+          <MagnifyingGlassIcon className="w-5 h-5 text-slate-500" />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar por placa, marca, modelo, año o estado…"
+            className="input w-full sm:w-72"
+            aria-label="Buscar vehículos"
+          />
+        </label>
 
-      <select
-        value={status}
-        onChange={e => setStatus(e.target.value)}
-        className="border rounded px-2 py-1 bg-white"
-        aria-label="Filtrar por estado"
-      >
-        {statuses.map(s => <option key={s} value={s}>{s || 'Todos'}</option>)}
-      </select>
+        <select
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
+          className="select w-full sm:w-52"
+          aria-label="Filtrar por estado"
+        >
+          {statuses.map(s => <option key={s} value={s}>{s || 'Todos'}</option>)}
+        </select>
 
-      <div className="flex gap-2 ml-auto">
-        <button
-          onClick={() => setView('table')}
-          className={`p-2 rounded border ${view==='table' ? 'bg-indigo-600 text-white border-indigo-600' : 'hover:bg-gray-100'}`}
-          aria-pressed={view==='table'}
-          aria-label="Vista de tabla"
-        >
-          <TableCellsIcon className="w-5 h-5" />
-        </button>
-        <button
-          onClick={() => setView('cards')}
-          className={`p-2 rounded border ${view==='cards' ? 'bg-indigo-600 text-white border-indigo-600' : 'hover:bg-gray-100'}`}
-          aria-pressed={view==='cards'}
-          aria-label="Vista de tarjetas"
-        >
-          <Squares2X2Icon className="w-5 h-5" />
-        </button>
+        <div className="sm:ml-auto flex gap-2">
+          <button
+            onClick={() => setView('table')}
+            className={`btn-icon ${view === 'table' ? 'ring-2 ring-indigo-500' : ''}`}
+            title="Vista de tabla"
+            aria-pressed={view === 'table'}
+          >
+            <TableCellsIcon className="w-5 h-5 text-slate-700" />
+          </button>
+          <button
+            onClick={() => setView('cards')}
+            className={`btn-icon ${view === 'cards' ? 'ring-2 ring-indigo-500' : ''}`}
+            title="Vista de tarjetas"
+            aria-pressed={view === 'cards'}
+          >
+            <Squares2X2Icon className="w-5 h-5 text-slate-700" />
+          </button>
+        </div>
       </div>
     </div>
   )

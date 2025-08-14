@@ -28,9 +28,9 @@ export default function VehicleDetail() {
   const handleSave = async (form) => {
     setSaving(true)
     try {
-      // Sanitizar algunos campos numéricos/dates si vienen como string
       const payload = {
         ...form,
+        id: vehicle.id,  
         year: Number(form.year),
         odometer: Number(form.odometer),
         location: {
@@ -76,10 +76,9 @@ export default function VehicleDetail() {
       </button>
     </div>
 
-    {/* Contenido: info + mapa en la misma card */}
     <div className="p-6">
       <div className="grid gap-6 md:grid-cols-2 items-start">
-        {/* Columna izquierda: datos */}
+
         <div className="space-y-5">
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Placa" value={vehicle.licensePlate} />
@@ -94,7 +93,6 @@ export default function VehicleDetail() {
             <Field label="Longitud" value={vehicle.location?.lng} />
           </dl>
 
-          {/* Badges/etiquetas opcionales para look pro */}
           <div className="flex flex-wrap gap-2 pt-2">
             <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs bg-indigo-50 text-indigo-700 border border-indigo-100">
               {vehicle.make}
@@ -108,7 +106,6 @@ export default function VehicleDetail() {
           </div>
         </div>
 
-        {/* Columna derecha: mapa (misma card) */}
         <div>
           <div className="mb-2 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-gray-700">Ubicación</h2>
@@ -131,6 +128,7 @@ export default function VehicleDetail() {
   <div className="bg-white rounded-xl p-6 shadow-sm border border-black/10">
     <h1 className="text-xl font-bold mb-4">Editar vehículo</h1>
     <VehicleForm
+      key={vehicle.id}  
       initialData={vehicle}
       onSubmit={handleSave}
       onCancel={handleCancel}

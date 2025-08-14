@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { XMarkIcon, CheckIcon } from '@heroicons/react/24/outline'
 
 export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
   const [saving, setSaving] = useState(false)
@@ -62,7 +63,7 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           value={form.licensePlate ?? ''}
           onChange={handleChange}
           placeholder="Placa"
-          className="border p-2 w-full rounded"
+          className="border p-2 w-full rounded input"
           required
         />
         <input
@@ -70,7 +71,7 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           value={form.make ?? ''}
           onChange={handleChange}
           placeholder="Marca"
-          className="border p-2 w-full rounded"
+          className="border p-2 w-full rounded input"
           required
         />
         <input
@@ -78,7 +79,7 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           value={form.model ?? ''}
           onChange={handleChange}
           placeholder="Modelo"
-          className="border p-2 w-full rounded"
+          className="border p-2 w-full rounded input"
           required
         />
         <input
@@ -87,7 +88,7 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           value={form.year ?? ''}
           onChange={handleChange}
           placeholder="Año"
-          className="border p-2 w-full rounded"
+          className="border p-2 w-full rounded input"
           min="1900"
           max="2100"
           required
@@ -96,7 +97,7 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           name="status"
           value={form.status ?? 'Disponible'}
           onChange={handleChange}
-          className="border p-2 w-full rounded"
+          className="border p-2 w-full rounded select"
         >
           <option value="En servicio">En servicio</option>
           <option value="Taller">Taller</option>
@@ -107,7 +108,7 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           name="lastService"
           value={form.lastService ?? ''}
           onChange={handleChange}
-          className="border p-2 w-full rounded"
+          className="border p-2 w-full rounded input"
         />
         <input
           type="number"
@@ -115,11 +116,12 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           value={form.odometer ?? ''}
           onChange={handleChange}
           placeholder="Kilometraje"
-          className="border p-2 w-full rounded"
+          className="border p-2 w-full rounded input"
           min="0"
         />
-        <label className="flex items-center gap-2 border p-2 rounded">
+        <label className="flex items-center gap-2 border p-2 rounded input">
           <input
+           className="checkbox"
             type="checkbox"
             name="gpsActive"
             checked={!!form.gpsActive}
@@ -133,34 +135,27 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           value={form.location?.lat ?? ''}
           onChange={handleChange}
           placeholder="Latitud"
-          className="border p-2 w-full rounded"
+          className="border p-2 w-full rounded input"
         />
         <input
           name="location.lng"
           value={form.location?.lng ?? ''}
           onChange={handleChange}
           placeholder="Longitud"
-          className="border p-2 w-full rounded"
+          className="border p-2 w-full rounded input"
         />
       </div>
 
-      <div className="flex justify-end gap-2 pt-4 border-t">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="px-4 py-2 rounded border hover:bg-gray-100"
-          disabled={saving}
-        >
-          Cancelar
-        </button>
-        <button
-          type="submit"
-          className="px-4 py-2 rounded bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60"
-          disabled={saving}
-        >
-          {saving ? 'Guardando…' : 'Guardar'}
-        </button>
-      </div>
+<div className="flex flex-col-reverse gap-2 sm:flex-row justify-end sm:items-center pt-4 border-t">
+  <button type="button" onClick={onCancel} className="btn btn-soft justify-center" disabled={saving}>
+    <XMarkIcon className="w-5 h-5" />
+    <span>Cancelar</span>
+  </button>
+  <button type="submit" className="btn btn-primary justify-center" disabled={saving}>
+    <CheckIcon className="w-5 h-5" />
+    <span>{saving ? 'Guardando…' : 'Guardar'}</span>
+  </button>
+</div>
     </form>
   )
 }
