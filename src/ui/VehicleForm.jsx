@@ -1,27 +1,32 @@
+// Importa hooks de React y algunos íconos para los botones
 import { useEffect, useState } from 'react'
 import { XMarkIcon, CheckIcon } from '@heroicons/react/24/outline'
 
+// Componente principal del formulario
 export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
+  // Estado para saber si se está guardando (deshabilita botones, cambia texto)
   const [saving, setSaving] = useState(false)
+
+  // Estado del formulario. Inicializa con valores vacíos y sobrescribe con initialData
   const [form, setForm] = useState({
-    licensePlate: '',
-    make: '',
-    model: '',
-    year: '',
-    status: 'Disponible',
-    location: { lat: '', lng: '' },
-    lastService: '',
-    odometer: '',
-    gpsActive: false,
-    ...initialData
+    licensePlate: '',         // Placa
+    make: '',                 // Marca
+    model: '',                // Modelo
+    year: '',                 // Año
+    status: 'Disponible',     // Estado del vehículo
+    location: { lat: '', lng: '' }, // Coordenadas
+    lastService: '',          // Último servicio (fecha)
+    odometer: '',             // Kilometraje
+    gpsActive: false,         // GPS activo o no
+    ...initialData            // Sobrescribe si initialData trae valores
   })
 
+  // Efecto: sincroniza cuando initialData cambia (ej: después de cargar desde la API)
   useEffect(() => {
-    // sincroniza cuando llega el vehículo desde la API
     setForm(prev => ({
       ...prev,
       ...initialData,
-      // asegura que location exista
+      // Garantiza que location siempre exista aunque no venga en initialData
       location: {
         lat: initialData?.location?.lat ?? prev.location.lat ?? '',
         lng: initialData?.location?.lng ?? prev.location.lng ?? ''
@@ -29,35 +34,44 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
     }))
   }, [initialData])
 
+  // Handler para inputs del formulario
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
+
+    // Si es un campo de ubicación ("location.lat" o "location.lng")
     if (name.startsWith('location.')) {
-      const key = name.split('.')[1]
+      const key = name.split('.')[1] // obtiene "lat" o "lng"
       setForm(prev => ({
         ...prev,
-        location: { ...prev.location, [key]: value }
+        location: { ...prev.location, [key]: value } // actualiza solo esa coordenada
       }))
     } else {
+      // Para cualquier otro campo
       setForm(prev => ({
         ...prev,
-        [name]: type === 'checkbox' ? checked : value
+        [name]: type === 'checkbox' ? checked : value // checkboxes usan "checked"
       }))
     }
   }
 
+  // Handler para enviar formulario
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault() // Previene recarga de página
     try {
-      setSaving(true)
-      await onSubmit?.(form)
+      setSaving(true)       // Muestra estado de guardado
+      await onSubmit?.(form) // Llama a la función recibida por props (si existe)
     } finally {
-      setSaving(false)
+      setSaving(false)      // Siempre desactiva "saving" al terminar
     }
   }
 
+  // Render del formulario
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-3xl">
+      {/* Grid de inputs, dos columnas en pantallas medianas */}
       <div className="grid gap-4 md:grid-cols-2 bg-white p-0">
+
+        {/* Campos de texto básicos */}
         <input
           name="licensePlate"
           value={form.licensePlate ?? ''}
@@ -82,6 +96,8 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           className="border p-2 w-full rounded input"
           required
         />
+
+        {/* Año */}
         <input
           type="number"
           name="year"
@@ -93,6 +109,8 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           max="2100"
           required
         />
+
+        {/* Select de estado */}
         <select
           name="status"
           value={form.status ?? 'Disponible'}
@@ -103,6 +121,8 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           <option value="Taller">Taller</option>
           <option value="Disponible">Disponible</option>
         </select>
+
+        {/* Fecha de último servicio */}
         <input
           type="date"
           name="lastService"
@@ -110,6 +130,8 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           onChange={handleChange}
           className="border p-2 w-full rounded input"
         />
+
+        {/* Kilometraje */}
         <input
           type="number"
           name="odometer"
@@ -119,9 +141,11 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           className="border p-2 w-full rounded input"
           min="0"
         />
+
+        {/* Checkbox de GPS */}
         <label className="flex items-center gap-2 border p-2 rounded input">
           <input
-           className="checkbox"
+            className="checkbox"
             type="checkbox"
             name="gpsActive"
             checked={!!form.gpsActive}
@@ -130,6 +154,7 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
           GPS Activo
         </label>
 
+        {/* Latitud y longitud */}
         <input
           name="location.lat"
           value={form.location?.lat ?? ''}
@@ -146,16 +171,30 @@ export default function VehicleForm({ initialData = {}, onSubmit, onCancel }) {
         />
       </div>
 
-<div className="flex flex-col-reverse gap-2 sm:flex-row justify-end sm:items-center pt-4 border-t">
-  <button type="button" onClick={onCancel} className="btn btn-soft justify-center" disabled={saving}>
-    <XMarkIcon className="w-5 h-5" />
-    <span>Cancelar</span>
-  </button>
-  <button type="submit" className="btn btn-primary justify-center" disabled={saving}>
-    <CheckIcon className="w-5 h-5" />
-    <span>{saving ? 'Guardando…' : 'Guardar'}</span>
-  </button>
-</div>
+      {/* Botones de acción */}
+      <div className="flex flex-col-reverse gap-2 sm:flex-row justify-end sm:items-center pt-4 border-t">
+        {/* Botón cancelar */}
+        <button
+          type="button"
+          onClick={onCancel}
+          className="btn btn-soft justify-center"
+          disabled={saving}
+        >
+          <XMarkIcon className="w-5 h-5" />
+          <span>Cancelar</span>
+        </button>
+
+        {/* Botón guardar */}
+        <button
+          type="submit"
+          className="btn btn-primary justify-center"
+          disabled={saving}
+        >
+          <CheckIcon className="w-5 h-5" />
+          {/* Texto cambia según estado */}
+          <span>{saving ? 'Guardando…' : 'Guardar'}</span>
+        </button>
+      </div>
     </form>
   )
 }

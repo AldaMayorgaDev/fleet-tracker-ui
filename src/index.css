@@ -1,81 +1,101 @@
+/* Importa TailwindCSS base y estilos de Leaflet */
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
-/* :root { color-scheme: light dark; }
-html, body, #root { height: 100%; } */
-
+/* Configuración de color scheme (aquí solo modo claro) */
 :root {
   color-scheme: light;
 }
 
-/* Tipografía base y enlaces */
+/* Fondo y tipografía base */
 html, body, #root {
   height: 100%;
   background: white;
 }
 body {
+  /* Aplica estilo general a todo el body */
   @apply text-slate-800 text-base leading-relaxed antialiased;
 }
+/* Estilo para enlaces */
 a {
   @apply text-indigo-600 hover:text-indigo-700;
 }
 
-/* Contenedor estándar */
+/* Contenedor estándar para centrar y limitar ancho */
 .container-app {
   @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
 }
 
-/* Títulos coherentes */
+/* Títulos reutilizables */
 .h1 { @apply text-2xl md:text-3xl font-semibold tracking-tight text-slate-900; }
 .h2 { @apply text-xl md:text-2xl font-semibold tracking-tight text-slate-900; }
+/* Texto más discreto */
 .subtle { @apply text-sm text-slate-500; }
 
-/* Cards limpias */
+/* Estilos base para Cards */
 .card {
   @apply bg-white rounded-xl border border-slate-200/80 shadow-sm;
 }
-.card-body { @apply p-6; }
+.card-body   { @apply p-6; }
 .card-header { @apply p-6 border-b border-slate-200/80; }
 .card-footer { @apply p-4 border-t border-slate-200/80; }
 
-/* Botones (primario, sutil, peligro) */
+/* Variantes de botones */
 .btn {
   @apply inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium
          border border-transparent transition;
 }
-.btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500; }
-.btn-soft    { @apply bg-white text-slate-700 border-slate-200 hover:bg-slate-50; }
-.btn-danger  { @apply border-rose-600 text-rose-700 hover:bg-rose-50; }
-.btn-ghost   { @apply text-slate-700 hover:bg-slate-50; }
-.btn-icon    { @apply p-2 rounded-md border border-slate-200 hover:bg-slate-50; }
+.btn-primary { 
+  @apply bg-indigo-600 text-white hover:bg-indigo-700 
+         focus:outline-none focus:ring-2 focus:ring-indigo-500; 
+}
+.btn-soft { 
+  @apply bg-white text-slate-700 border-slate-200 hover:bg-slate-50; 
+}
+.btn-danger { 
+  @apply border-rose-600 text-rose-700 hover:bg-rose-50; 
+}
+.btn-ghost  { 
+  @apply text-slate-700 hover:bg-slate-50; 
+}
+/* Botón de solo ícono */
+.btn-icon { 
+  @apply p-2 rounded-md border border-slate-200 hover:bg-slate-50; 
+}
 
-/* Inputs y selects */
+/* Inputs, selects y textareas */
 .input, .select, .textarea {
   @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
          placeholder:text-slate-400 outline-none
          focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30;
 }
+/* Checkbox */
 .checkbox {
   @apply h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500;
 }
 
-/* Badges */
+/* Badges (etiquetas de estado) */
 .badge {
   @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium;
 }
+/* Variantes de color */
 .badge-primary { @apply bg-red-50 text-red-700 border-red-100; }
 .badge-muted   { @apply bg-yellow-50 text-yellow-700 border-yellow-200; }
 .badge-success { @apply bg-emerald-50 text-emerald-700 border-emerald-100; }
 
-/* Tabla pro y scroll en móvil */
+/* Tablas responsivas */
 .table-wrap { @apply overflow-x-auto; }
+/* Estilo base de tabla */
 .table {
   @apply w-full border-separate border-spacing-0;
 }
+/* Encabezados */
 .table thead th {
   @apply text-left text-xs font-semibold uppercase tracking-wide text-slate-600 bg-slate-50;
 }
+/* Celdas */
 .table th, .table td {
   @apply border-b border-slate-200 px-3 py-2 align-middle;
 }
+/* Zebra striping */
 .table tbody tr:nth-child(even) { @apply bg-slate-50/30; }
